@@ -1,0 +1,6 @@
+{
+  "name": "Gestión de Mantenimiento de Torres y Equipos",
+  "description": "Sistema integral de gestión de mantenimientos mensuales, registro de fallas de equipos, informe fotográfico, integración ClickUp, cronograma de proveedores, diagrama de Gantt, sincronización con Google Calendar, exportación PDF/Excel y panel con métricas en tiempo real.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

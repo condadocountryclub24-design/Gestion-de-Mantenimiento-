@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "Mantenimiento preventivo y correctivo de torre",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "towerId": { "type": "string" },
+        "towerName": { "type": "string" },
+        "categoryKey": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "Failure": {
+      "title": "Failure",
+      "description": "Registro de fallas en equipos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "towerId": { "type": "string" },
+        "equipmentName": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "SupplierVisit": {
+      "title": "SupplierVisit",
+      "description": "Visita programada de proveedor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "towerId": { "type": "string" }
+      }
+    },
+    "Audit": {
+      "title": "Audit",
+      "description": "Auditoría de infraestructura de torre",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "towerId": { "type": "string" },
+        "auditorName": { "type": "string" }
+      }
+    },
+    "EquipmentItem": {
+      "title": "EquipmentItem",
+      "description": "Inventario de equipos de la torre",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "towerId": { "type": "string" }
+      }
+    },
+    "GanttItem": {
+      "title": "GanttItem",
+      "description": "Ítem de cronograma Gantt",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "towerId": { "type": "string" }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "Usuario del sistema y sus permisos",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tareas de mantenimiento"
+    },
+    "/failures/{failureId}": {
+      "schema": "Failure",
+      "description": "Fallas registradas"
+    },
+    "/supplierVisits/{visitId}": {
+      "schema": "SupplierVisit",
+      "description": "Visitas de proveedores"
+    },
+    "/audits/{auditId}": {
+      "schema": "Audit",
+      "description": "Auditorías de torres"
+    },
+    "/equipmentList/{equipmentId}": {
+      "schema": "EquipmentItem",
+      "description": "Equipos registrados"
+    },
+    "/ganttItems/{ganttId}": {
+      "schema": "GanttItem",
+      "description": "Cronograma de actividades"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Lista de usuarios y asignaciones"
+    }
+  }
+}
