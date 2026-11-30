@@ -188,7 +188,7 @@ export const UserRegistrationModal: React.FC<UserRegistrationModalProps> = ({
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Condado2026"
+                  placeholder="Mínimo 6 caracteres"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl py-2 pl-9 pr-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
                 />
               </div>

@@ -212,8 +212,11 @@ export default function App() {
   const [equipmentToEdit, setEquipmentToEdit] = useState<EquipmentItem | null>(null);
 
   // Firebase Auth State Listener
+  // undefined = verificando sesión, null = sin sesión, string = uid de Firebase
+  const [authUid, setAuthUid] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    const unsubAuth = listenAuthState((appUser) => {
+    const unsubAuth = listenAuthState((appUser, fbUser) => {
+      setAuthUid(fbUser ? fbUser.uid : null);
       if (appUser) {
         setCurrentUser(appUser);
       }
@@ -221,8 +224,9 @@ export default function App() {
     return () => unsubAuth();
   }, []);
 
-  // Real-time Firestore Subscriptions
+  // Real-time Firestore Subscriptions (solo con sesión iniciada; las reglas lo exigen)
   useEffect(() => {
+    if (!authUid) return;
     const unsubUsers = subscribeCollection<User>('users', (data) => {
       if (data && data.length > 0) setUsers(data);
     });
@@ -254,7 +258,7 @@ export default function App() {
       unsubEquipment();
       unsubGantt();
     };
-  }, []);
+  }, [authUid]);
 
   // Visible Towers based on Role & Assigned Towers
   const visibleTowers = React.useMemo(() => {
@@ -862,6 +866,30 @@ export default function App() {
   };
 
   const activeFailuresCount = failures.filter((f) => f.status !== 'resuelta').length;
+
+  // Acceso obligatorio: sin sesión de Firebase no se muestra la app
+  if (authUid === undefined) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-300 text-sm">
+        Verificando sesión…
+      </div>
+    );
+  }
+  if (authUid === null) {
+    return (
+      <div className="min-h-screen bg-slate-950">
+        <FirebaseAuthModal
+          towers={towers}
+          users={users}
+          currentUser={null}
+          onClose={() => {}}
+          onAuthSuccess={(user) => {
+            setCurrentUser(user);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white">

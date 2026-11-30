@@ -58,22 +58,6 @@ export const FirebaseAuthModal: React.FC<FirebaseAuthModalProps> = ({
     setTimeout(() => setCopiedEmail(null), 2000);
   };
 
-  const handleQuickSelect = (u: User) => {
-    setEmail(u.email);
-    setPassword(u.password || 'Condado2026');
-  };
-
-  const handleQuickLogin = (u: User) => {
-    setLoading(true);
-    setError(null);
-    setSuccess(`¡Iniciando sesión como ${u.name}!`);
-    setTimeout(() => {
-      onAuthSuccess(u);
-      setLoading(false);
-      onClose();
-    }, 400);
-  };
-
   const handleTowerToggle = (towerId: string) => {
     setSelectedTowerIds((prev) =>
       prev.includes(towerId) ? prev.filter((id) => id !== towerId) : [...prev, towerId]
@@ -93,12 +77,6 @@ export const FirebaseAuthModal: React.FC<FirebaseAuthModalProps> = ({
         }
 
         const cleanEmail = email.trim().toLowerCase();
-        const allUsersList = users && users.length > 0 ? users : INITIAL_USERS;
-        const localMatch = allUsersList.find(
-          (u) => u.email.toLowerCase() === cleanEmail
-        ) || INITIAL_USERS.find(
-          (u) => u.email.toLowerCase() === cleanEmail
-        );
 
         try {
           const user = await loginWithEmail(cleanEmail, password);
@@ -106,13 +84,7 @@ export const FirebaseAuthModal: React.FC<FirebaseAuthModalProps> = ({
           onAuthSuccess(user);
           setTimeout(onClose, 800);
         } catch (fbErr: any) {
-          // Fallback to pre-configured local account if email matches and password is Condado2026 or matches account
-          if (localMatch && (password === 'Condado2026' || password === localMatch.password)) {
-            setSuccess(`¡Sesión iniciada correctamente como ${localMatch.name}!`);
-            onAuthSuccess(localMatch);
-            setTimeout(onClose, 800);
-            return;
-          }
+          // Solo se permite iniciar sesión con Firebase Auth (sin contraseñas locales).
           throw fbErr;
         }
       } else if (mode === 'register') {
@@ -138,7 +110,7 @@ export const FirebaseAuthModal: React.FC<FirebaseAuthModalProps> = ({
       console.error('Firebase Auth Error:', err);
       let msg = err.message || 'Error en la autenticación.';
       if (msg.includes('auth/invalid-credential') || msg.includes('auth/wrong-password')) {
-        msg = 'Credenciales incorrectas. Verifique correo y contraseña (Contraseña por defecto: Condado2026).';
+        msg = 'Credenciales incorrectas. Verifique correo y contraseña.';
       } else if (msg.includes('auth/user-not-found')) {
         msg = 'No existe una cuenta registrada con este correo.';
       } else if (msg.includes('auth/email-already-in-use')) {
@@ -429,54 +401,6 @@ export const FirebaseAuthModal: React.FC<FirebaseAuthModalProps> = ({
           <span>Acceder con Google Auth</span>
         </button>
 
-        {/* Pre-configured Logins Section */}
-        <div className="pt-3 border-t border-slate-200 mt-2 space-y-2 text-left">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-800 flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-purple-600" />
-              Cuentas Oficiales (Clave: Condado2026)
-            </span>
-            <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-2 py-0.5 rounded-full">
-              {INITIAL_USERS.length} Cuentas
-            </span>
-          </div>
-
-          <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1 border border-slate-200 rounded-xl p-2 bg-slate-50">
-            {INITIAL_USERS.map((u) => (
-              <div
-                key={u.id}
-                className="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs gap-2 hover:border-purple-300 transition-all"
-              >
-                <div className="flex items-center space-x-2 min-w-0">
-                  <img src={u.avatar} alt={u.name} className="w-6 h-6 rounded-full object-cover shrink-0" />
-                  <div className="min-w-0">
-                    <p className="font-bold text-slate-900 text-[11px] truncate leading-tight">{u.name}</p>
-                    <p className="text-[10px] text-slate-500 font-mono truncate">{u.email}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(u.email)}
-                    className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded flex items-center gap-1 border border-slate-200 cursor-pointer"
-                    title="Copiar Correo"
-                  >
-                    <Copy className="w-2.5 h-2.5" />
-                    <span>{copiedEmail === u.email ? '¡Copiado!' : 'Copiar'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickLogin(u)}
-                    className="px-2.5 py-1 bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-bold rounded transition-colors cursor-pointer shadow-xs"
-                  >
-                    Entrar
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   );
