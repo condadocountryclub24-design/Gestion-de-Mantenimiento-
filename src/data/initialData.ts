@@ -95,8 +95,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_100', 'torre_200', 'torre_300', 'torre_400', 'torre_500', 'torre_600', 'torre_700', 'torre_800', 'areas_comunes'],
     phone: '+507 6890-1234',
-    company: 'Administración General Condado Country Club',
-    password: 'Condado2026'
+    company: 'Administración General Condado Country Club'
   },
   {
     id: 'usr_admin_1',
@@ -106,8 +105,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_100', 'torre_200', 'torre_300', 'torre_400', 'torre_500', 'torre_600', 'torre_700', 'torre_800', 'areas_comunes'],
     phone: '+507 6890-1234',
-    company: 'Administración General Condado Country Club',
-    password: 'Condado2026'
+    company: 'Administración General Condado Country Club'
   },
   {
     id: 'usr_admin_cc',
@@ -117,8 +115,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_100', 'torre_200', 'torre_300', 'torre_400', 'torre_500', 'torre_600', 'torre_700', 'torre_800', 'areas_comunes'],
     phone: '+507 6100-0000',
-    company: 'Administración Condado Country Club',
-    password: 'Condado2026'
+    company: 'Administración Condado Country Club'
   },
   {
     id: 'usr_operaciones',
@@ -128,8 +125,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_100', 'torre_200', 'torre_300', 'torre_400', 'torre_500', 'torre_600', 'torre_700', 'torre_800', 'areas_comunes'],
     phone: '+507 6200-0000',
-    company: 'Operaciones Condado Country Club',
-    password: 'Condado2026'
+    company: 'Operaciones Condado Country Club'
   },
   {
     id: 'usr_t100',
@@ -139,8 +135,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_100'],
     phone: '+507 6000-0100',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t200',
@@ -150,8 +145,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_200'],
     phone: '+507 6000-0200',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t300',
@@ -161,8 +155,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_300'],
     phone: '+507 6000-0300',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t380',
@@ -172,8 +165,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_400'],
     phone: '+507 6000-0380',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t500',
@@ -183,8 +175,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_500'],
     phone: '+507 6000-0500',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t600',
@@ -194,8 +185,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_600'],
     phone: '+507 6000-0600',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t700',
@@ -205,8 +195,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_700'],
     phone: '+507 6000-0700',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   },
   {
     id: 'usr_t800',
@@ -216,8 +205,7 @@ export const INITIAL_USERS: User[] = [
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
     assignedTowers: ['torre_800'],
     phone: '+507 6000-0800',
-    company: 'PH Condado Country Club',
-    password: 'Condado2026'
+    company: 'PH Condado Country Club'
   }
 ];
 

@@ -423,37 +423,8 @@ export const UserManagementView: React.FC<UserManagementViewProps> = ({
             Cuentas Oficiales de Acceso por Torres y Operaciones
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Estas cuentas de correo representan los accesos estandarizados de administración y operaciones del condominio <strong>PH Condado Country Club</strong>. Todas están configuradas con la clave maestra unificada para simplificar el ingreso del equipo técnico y administrativo.
+            Estas cuentas de correo representan los accesos estandarizados de administración y operaciones del condominio <strong>PH Condado Country Club</strong>. Cada persona entra con su propia contraseña de Firebase Auth (creada por el administrador en la consola de Firebase o restablecida desde "¿Olvidó su contraseña?").
           </p>
-        </div>
-
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-            <Lock className="w-4 h-4 text-slate-500 shrink-0" />
-            <span>Contraseña Maestra Compartida:</span>
-            <span className="font-mono bg-white border border-slate-200 px-2 py-0.5 rounded text-purple-700 font-bold">Condado2026</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => handleCopyToClipboard('Condado2026', 'master_pwd')}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all flex items-center gap-1 shrink-0 ${
-              copiedId === 'master_pwd'
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
-            }`}
-          >
-            {copiedId === 'master_pwd' ? (
-              <>
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>¡Copiado!</span>
-              </>
-            ) : (
-              <>
-                <Key className="w-3.5 h-3.5 text-slate-500" />
-                <span>Copiar Contraseña</span>
-              </>
-            )}
-          </button>
         </div>
 
         <div className="border border-slate-200 rounded-xl overflow-hidden">
